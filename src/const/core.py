@@ -161,7 +161,7 @@ class ConstMeta(type):
         basic classes to the class itself), skipping ``object`` and
         ``Const``. For every non-dunder attribute the value is read via
         ``getattr(cls, ...)``, so computed
-        :class:`~Const.descriptors.constproperty` properties are included
+        :class:`~const.descriptors.constproperty` properties are included
         already evaluated. Callable values (methods, including inherited
         ones) are skipped.
 

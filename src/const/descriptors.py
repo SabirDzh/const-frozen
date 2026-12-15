@@ -25,7 +25,7 @@ class constproperty[T]:
 
     Notes:
         * The descriptor does not implement ``__set__`` or ``__delete__``,
-          so writes are blocked by :class:`~Const.core.ConstMeta`, which
+          so writes are blocked by :class:`~const.core.ConstMeta`, which
           forbids changing class attributes.
         * When accessed through an instance of a regular (non-``Const``)
           class, the wrapped function still receives the owning class
