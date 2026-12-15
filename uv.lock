@@ -3,6 +3,6 @@ revision = 3
 requires-python = ">=3.13"
 
 [[package]]
-name = "const"
+name = "const-frozen"
 version = "1.0.0"
 source = { editable = "." }

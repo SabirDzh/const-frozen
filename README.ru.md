@@ -12,7 +12,8 @@
 - Только стандартная библиотека Python, без зависимостей.
 - Требуется Python **3.13+** (используется синтаксис дженериков PEP 695).
 - Лицензия: не указана в репозитории.
-- Импорт: `from Const import Const, constproperty`.
+- Дистрибутив: `const-frozen` на PyPI.
+- Импорт: `from const import Const, constproperty`.
 
 ## Возможности
 
@@ -31,23 +32,35 @@
 
 ## Установка
 
-Пакет пока не опубликован в PyPI (см. раздел
-[про имя `Const` на PyPI](#почему-нельзя-опубликовать-под-именем-const)).
-Локальная установка из репозитория:
+Установка из PyPI:
 
 ```bash
-# editable-установка для разработки
-uv sync
+pip install const-frozen
+```
 
-# или установка собранного wheel в другое окружение
-uv build
-pip install dist/const-1.0.0-py3-none-any.whl
+Или через uv:
+
+```bash
+uv add const-frozen
+```
+
+Дистрибутив называется `const-frozen`, а импортируемый пакет — `const`
+(с маленькой буквы):
+
+```python
+from const import Const, constproperty
+```
+
+Для разработки из исходников:
+
+```bash
+uv sync
 ```
 
 ## Быстрый старт
 
 ```python
-from Const import Const, constproperty
+from const import Const, constproperty
 
 
 class config(Const):
@@ -138,8 +151,8 @@ class constproperty[T]:
 
 Подробные docstring-и **на английском языке** с аргументами, возвращаемыми
 значениями и примечаниями есть у каждого класса и метода в
-[`src/Const/core.py`](src/Const/core.py) и
-[`src/Const/descriptors.py`](src/Const/descriptors.py).
+[`src/const/core.py`](src/const/core.py) и
+[`src/const/descriptors.py`](src/const/descriptors.py).
 
 ## Сравнение с другими решениями
 
@@ -167,8 +180,8 @@ class constproperty[T]:
 - Минусы: только Python 3.13+; не замораживает произвольные изменяемые
   объекты (свой класс, `bytearray`, `deque`); не является границей
   безопасности (см. ниже); нет валидации/приведения типов, схемы,
-  сериализации в JSON «из коробки»; нет запрета наследования; имя
-  дистрибутива `Const` занято на PyPI; значения доступны через
+  сериализации в JSON «из коробки»; нет запрета наследования; имя дистрибутива отличается от имени импорта
+  (`const-frozen` и `const`); значения доступны через
   интроспекцию (`__dict__`, `as_dict()`), это не хранилище секретов.
 
 **`typing.Final` и модульные константы**
@@ -242,37 +255,21 @@ class constproperty[T]:
   оборачивать вручную; не запрещает переприсвоить атрибут класса;
   нет декларативного API и вычисляемых свойств.
 
-### `const` на PyPI: кто занял имя
+### Имя пакета и PyPI
 
-На момент проверки `https://pypi.org/pypi/const/json` отдаёт:
+Библиотека распространяется на PyPI под именем дистрибутива
+**`const-frozen`** и импортируется как пакет **`const`** (с маленькой
+буквы):
 
-- **name:** `Const`
-- **version:** `0.0.0`
-- **summary:** `a static site generator`
-- **author:** `sijad`
-- **homepage:** `https://const.site`
-- **license:** MIT
-- **classifiers:** `Development Status :: 1 - Planning`
-- **description:** пустая строка
-- **requires_dist:** отсутствует
-- **файлы релиза `0.0.0`:** пустой список — скачать wheel или sdist
-  нельзя
+```python
+from const import Const, constproperty
+```
 
-То есть это не библиотека констант и вообще не работающий пакет, а
-зарегистрированное имя-заглушка (пустые метаданные, без дистрибутивов).
-Функционально она никак не пересекается с нашей библиотекой, но из-за
-регистронезависимой нормализации имён PyPI (`Const` == `const`) имя
-`const` зарезервировано и опубликовать под ним свой пакет нельзя.
-
-Варианты:
-
-1. Опубликовать под уникальным именем дистрибутива, сохранив импорт
-   `Const`, например `const-frozen`, `constprops` или `constproperty`
-   (эти имена на PyPI свободны). Имя дистрибутива и имя импортируемого
-   пакета в Python не обязаны совпадать: `pip install const-frozen`,
-   а в коде `from Const import Const, constproperty`.
-2. Запросить передачу имени у владельца через PyPI (PEP 541) — не
-   гарантируется, особенно для пустого placeholder-пакета.
+Простое имя `const` на PyPI уже занято сторонним пакетом-заглушкой
+(`Const` 0.0.0, "a static site generator", с пустыми метаданными и без
+скачиваемых дистрибутивов). Поскольку PyPI нормализует имена
+регистронезависимо (`Const` == `const`), проект использует уникальное имя
+дистрибутива `const-frozen`, сохраняя короткое имя импорта `const`.
 
 ## Производительность
 
@@ -291,7 +288,7 @@ class constproperty[T]:
 | `config.as_dict()` (2 константы + 1 свойство) | ~605.0 нс |
 | Создание обычного класса с вложенными данными | ~2.35 мкс |
 | Создание `Const`-класса с теми же данными | ~4.67 мкс |
-| `import Const` (с учётом `typing`) | ~1.9 мс |
+| `import const` (с учётом `typing`) | ~1.9 мс |
 
 Выводы:
 
@@ -385,8 +382,8 @@ uv build
 
 ```bash
 uv venv /tmp/const-check
-uv pip install --python /tmp/const-check/bin/python dist/const-1.0.0-py3-none-any.whl
-/tmp/const-check/bin/python -c "from Const import Const, constproperty; print('ok')"
+uv pip install --python /tmp/const-check/bin/python dist/const_frozen-1.0.0-py3-none-any.whl
+/tmp/const-check/bin/python -c "from const import Const, constproperty; print('ok')"
 ```
 
 ## Ограничения и планы
@@ -397,4 +394,3 @@ uv pip install --python /tmp/const-check/bin/python dist/const-1.0.0-py3-none-an
 - Нет заморозки пользовательских изменяемых типов и циклических
   структур.
 - Нет валидации типов значений и экспорта в JSON/YAML.
-- Не опубликовано в PyPI из-за занятого имени `const`.

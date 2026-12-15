@@ -1,14 +1,33 @@
 [project]
-name = "Const"
+name = "const-frozen"
 version = "1.0.0"
 description = "Immutable constants with computed const properties"
 readme = "README.md"
 requires-python = ">=3.13"
+authors = [
+    { name = "Sabir Dzhabrailov", email = "SabirDzhabrailov.111@gmail.com" },
+]
+keywords = ["constants", "immutable", "const", "configuration", "descriptor", "metaclass"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/SabirDzh/const-frozen"
+Repository = "https://github.com/SabirDzh/const-frozen"
+Issues = "https://github.com/SabirDzh/const-frozen/issues"
+PyPI = "https://pypi.org/project/const-frozen/"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/Const"]
+packages = ["src/const"]

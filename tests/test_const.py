@@ -3,7 +3,7 @@
 import unittest
 from types import MappingProxyType
 
-from Const import Const, ConstMeta, constproperty
+from const import Const, ConstMeta, constproperty
 
 
 class TestFreeze(unittest.TestCase):
@@ -200,15 +200,15 @@ class TestAsDict(unittest.TestCase):
 
 class TestPublicApi(unittest.TestCase):
     def test_exports(self) -> None:
-        import Const
+        import const as pkg
 
-        self.assertTrue(issubclass(Const.ConstMeta, type))
-        self.assertEqual(set(Const.__all__), {"Const", "ConstMeta", "constproperty"})
-        self.assertIsInstance(Const.constproperty(lambda cls: 1), Const.constproperty)
+        self.assertTrue(issubclass(pkg.ConstMeta, type))
+        self.assertEqual(set(pkg.__all__), {"Const", "ConstMeta", "constproperty"})
+        self.assertIsInstance(pkg.constproperty(lambda cls: 1), pkg.constproperty)
 
     def test_docstrings_present(self) -> None:
-        import Const as pkg
-        from Const import Const, core, descriptors
+        import const as pkg
+        from const import Const, core, descriptors
 
         for obj in (
             pkg,

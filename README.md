@@ -12,7 +12,8 @@ attribute modification or instantiation.
 - Standard library only, no external dependencies.
 - Requires Python **3.13+** (PEP 695 generic syntax is used).
 - License: not specified in the repository.
-- Import: `from Const import Const, constproperty`.
+- Distribution: `const-frozen` on PyPI.
+- Import: `from const import Const, constproperty`.
 
 ## Features
 
@@ -32,23 +33,35 @@ attribute modification or instantiation.
 
 ## Installation
 
-The package is not published on PyPI yet (see
-[Why the name `Const` on PyPI is unavailable](#why-the-name-const-on-pypi-is-unavailable)).
-Local installation from the repository:
+Install from PyPI:
 
 ```bash
-# editable install for development
-uv sync
+pip install const-frozen
+```
 
-# or install the built wheel into another environment
-uv build
-pip install dist/const-1.0.0-py3-none-any.whl
+Or with uv:
+
+```bash
+uv add const-frozen
+```
+
+The distribution is named `const-frozen`, while the imported package is
+the lowercase `const`:
+
+```python
+from const import Const, constproperty
+```
+
+For development from source:
+
+```bash
+uv sync
 ```
 
 ## Quick start
 
 ```python
-from Const import Const, constproperty
+from const import Const, constproperty
 
 
 class config(Const):
@@ -139,8 +152,8 @@ references cause `RecursionError`.
 
 Detailed English docstrings with arguments, return values, and notes are
 provided for every class and method in
-[`src/Const/core.py`](src/Const/core.py) and
-[`src/Const/descriptors.py`](src/Const/descriptors.py).
+[`src/const/core.py`](src/const/core.py) and
+[`src/const/descriptors.py`](src/const/descriptors.py).
 
 ## Comparison with other solutions
 
@@ -168,8 +181,8 @@ provided for every class and method in
 - Cons: Python 3.13+ only; does not freeze arbitrary mutable objects
   (custom classes, `bytearray`, `deque`); not a security boundary (see
   below); no validation/coercion, schema, or JSON serialization out of
-  the box; does not forbid subclassing; the `Const` distribution name is
-  taken on PyPI; values are visible via introspection (`__dict__`,
+  the box; does not forbid subclassing; the distribution name differs from the import
+  name (`const-frozen` vs lowercase `const`); values are visible via introspection (`__dict__`,
   `as_dict()`), so it is not a secret store.
 
 **`typing.Final` and module constants**
@@ -241,38 +254,21 @@ provided for every class and method in
   wrapped manually; does not prevent class attribute reassignment; no
   declarative API or computed properties.
 
-### Why the name `Const` on PyPI is unavailable
+### Package name and PyPI
 
-At the time of checking, `https://pypi.org/pypi/const/json` returns:
+The library is distributed on PyPI as **`const-frozen`** and imported as the
+lowercase package **`const`**:
 
-- **name:** `Const`
-- **version:** `0.0.0`
-- **summary:** `a static site generator`
-- **author:** `sijad`
-- **homepage:** `https://const.site`
-- **license:** MIT
-- **classifiers:** `Development Status :: 1 - Planning`
-- **description:** empty string
-- **requires_dist:** absent
-- **release `0.0.0` files:** empty list — no wheel or sdist can be
-  downloaded
+```python
+from const import Const, constproperty
+```
 
-So it is not a constants library or a working package at all: it is a
-registered placeholder name (empty metadata, no distributions). It does
-not overlap functionally with our library, but because PyPI normalizes
-names case-insensitively (`Const` == `const`), the name `const` is
-reserved and cannot be used to publish this project.
-
-Options:
-
-1. Publish under a unique distribution name while keeping the `Const`
-   import name, for example `const-frozen`, `constprops`, or
-   `constproperty` (these names are available on PyPI). Distribution
-   names and imported package names do not have to match:
-   `pip install const-frozen`, then
-   `from Const import Const, constproperty`.
-2. Request a name transfer from the owner via PyPI (PEP 541) — not
-   guaranteed, especially for an empty placeholder package.
+The plain name `const` on PyPI is already registered by an unrelated
+placeholder package (`Const` 0.0.0, "a static site generator", with empty
+metadata and no downloadable distributions). Since PyPI normalizes names
+case-insensitively (`Const` == `const`), this project uses the unique
+distribution name `const-frozen` while keeping the short import name
+`const`.
 
 ## Performance
 
@@ -292,7 +288,7 @@ ratios matter.
 | `config.as_dict()` (2 constants + 1 property) | ~605.0 ns |
 | Creating a plain class with nested data | ~2.35 µs |
 | Creating a `Const` class with the same data | ~4.67 µs |
-| `import Const` (including `typing`) | ~1.9 ms |
+| `import const` (including `typing`) | ~1.9 ms |
 
 Conclusions:
 
@@ -382,8 +378,8 @@ Verifying the built package in a clean environment:
 
 ```bash
 uv venv /tmp/const-check
-uv pip install --python /tmp/const-check/bin/python dist/const-1.0.0-py3-none-any.whl
-/tmp/const-check/bin/python -c "from Const import Const, constproperty; print('ok')"
+uv pip install --python /tmp/const-check/bin/python dist/const_frozen-1.0.0-py3-none-any.whl
+/tmp/const-check/bin/python -c "from const import Const, constproperty; print('ok')"
 ```
 
 ## Limitations and roadmap
@@ -392,4 +388,3 @@ uv pip install --python /tmp/const-check/bin/python dist/const-1.0.0-py3-none-an
   3.10–3.12 would require reverting to `Generic[T]`/`TypeVar`.
 - No freezing of user-defined mutable types or cyclic structures.
 - No value type validation or JSON/YAML export.
-- Not published on PyPI because the name `const` is taken.
