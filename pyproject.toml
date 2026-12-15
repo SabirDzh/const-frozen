@@ -3,6 +3,8 @@ name = "const-frozen"
 version = "1.0.0"
 description = "Immutable constants with computed const properties"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
 authors = [
     { name = "Sabir Dzhabrailov", email = "SabirDzhabrailov.111@gmail.com" },

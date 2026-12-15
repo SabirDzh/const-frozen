@@ -11,7 +11,7 @@ attribute modification or instantiation.
 
 - Standard library only, no external dependencies.
 - Requires Python **3.13+** (PEP 695 generic syntax is used).
-- License: not specified in the repository.
+- License: MIT.
 - Distribution: `const-frozen` on PyPI.
 - Import: `from const import Const, constproperty`.
 
