@@ -1,5 +1,9 @@
 # Const
 
+[![PyPI version](https://img.shields.io/pypi/v/const-frozen.svg)](https://pypi.org/project/const-frozen/)
+[![Python versions](https://img.shields.io/pypi/pyversions/const-frozen.svg)](https://pypi.org/project/const-frozen/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 [English](README.md) | **Русский**
 
 **Const** — небольшая библиотека без внешних зависимостей для объявления
@@ -12,7 +16,7 @@
 - Только стандартная библиотека Python, без зависимостей.
 - Требуется Python **3.13+** (используется синтаксис дженериков PEP 695).
 - Лицензия: MIT.
-- Дистрибутив: `const-frozen` на PyPI.
+- Дистрибутив: [`const-frozen`](https://pypi.org/project/const-frozen/) на PyPI.
 - Импорт: `from const import Const, constproperty`.
 
 ## Возможности
@@ -32,7 +36,7 @@
 
 ## Установка
 
-Установка из PyPI:
+Установка из [PyPI](https://pypi.org/project/const-frozen/):
 
 ```bash
 pip install const-frozen

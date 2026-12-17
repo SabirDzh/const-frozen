@@ -1,5 +1,9 @@
 # Const
 
+[![PyPI version](https://img.shields.io/pypi/v/const-frozen.svg)](https://pypi.org/project/const-frozen/)
+[![Python versions](https://img.shields.io/pypi/pyversions/const-frozen.svg)](https://pypi.org/project/const-frozen/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **English** | [Русский](README.ru.md)
 
 **Const** is a small, dependency-free Python library for declaring
@@ -12,7 +16,7 @@ attribute modification or instantiation.
 - Standard library only, no external dependencies.
 - Requires Python **3.13+** (PEP 695 generic syntax is used).
 - License: MIT.
-- Distribution: `const-frozen` on PyPI.
+- Distribution: [`const-frozen`](https://pypi.org/project/const-frozen/) on PyPI.
 - Import: `from const import Const, constproperty`.
 
 ## Features
@@ -33,7 +37,7 @@ attribute modification or instantiation.
 
 ## Installation
 
-Install from PyPI:
+Install from [PyPI](https://pypi.org/project/const-frozen/):
 
 ```bash
 pip install const-frozen
